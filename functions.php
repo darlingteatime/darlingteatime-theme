@@ -35,3 +35,17 @@ function darlingteatime_loop_shop_per_page( $cols ) {
   $cols = 18;
   return $cols;
 }
+
+/**
+ * Output an HTML comment in wp_footer to verify the deployed theme release.
+ */
+function darlingteatime_release_marker() {
+	$theme = wp_get_theme();
+	$ver   = $theme->get( 'Version' );
+	$mtime = max(
+		(int) @filemtime( get_stylesheet_directory() . '/style.css' ),
+		(int) @filemtime( get_stylesheet_directory() . '/patterns/footer.php' )
+	);
+	echo "\n<!-- darlingteatime-theme v" . esc_html( $ver ) . ' | ' . esc_html( gmdate( 'Y-m-d H:i:s', $mtime ) ) . " UTC -->\n";
+}
+add_action( 'wp_footer', 'darlingteatime_release_marker', 99 );

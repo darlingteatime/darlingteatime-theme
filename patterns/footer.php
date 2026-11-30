@@ -36,26 +36,22 @@
 			<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|80"}},"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"top","justifyContent":"space-between"}} -->
 			<div class="wp-block-group">
 				<!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","orientation":"vertical"}} -->
-					<!-- wp:navigation-link {"label":"Blog","url":"#"} /-->
+					<!-- wp:navigation-link {"label":"About","url":"/about/"} /-->
 
-					<!-- wp:navigation-link {"label":"About","url":"#"} /-->
+					<!-- wp:navigation-link {"label":"FAQs","url":"/faq/"} /-->
 
-					<!-- wp:navigation-link {"label":"FAQs","url":"#"} /-->
-
-					<!-- wp:navigation-link {"label":"Authors","url":"#"} /-->
+					<!-- wp:navigation-link {"label":"Privacy Policy","url":"/privacy-policy/"} /-->
 				<!-- /wp:navigation -->
 
 				<!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","orientation":"vertical"}} -->
-					<!-- wp:navigation-link {"label":"Events","url":"#"} /-->
+					<!-- wp:navigation-link {"label":"Shop","url":"/shop/"} /-->
 
-					<!-- wp:navigation-link {"label":"Shop","url":"#"} /-->
+					<!-- wp:navigation-link {"label":"Cart","url":"/cart/"} /-->
 
-					<!-- wp:navigation-link {"label":"Patterns","url":"#"} /-->
-
-					<!-- wp:navigation-link {"label":"Themes","url":"#"} /-->
+					<!-- wp:navigation-link {"label":"My Account","url":"/my-account/"} /-->
 				<!-- /wp:navigation -->
 			</div>
-				<!-- /wp:group -->
+			<!-- /wp:group -->
 		</div>
 		<!-- /wp:group -->
 
