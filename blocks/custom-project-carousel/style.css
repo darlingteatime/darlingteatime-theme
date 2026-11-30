@@ -61,10 +61,11 @@
 .dt-medium-pill {
 	display: inline-block;
 	font-size: 0.85rem;
+	font-weight: 600;
 	padding: 0.25rem 0.75rem;
 	border-radius: 999px;
 	border: 1px solid var(--scallop-color, #f7b9ce);
-	background-color: rgba(255, 255, 255, 0.55);
+	background-color: rgba(255, 255, 255, 0.75);
 	color: var(--wp--preset--color--contrast, #4a3c31);
 }
 
@@ -74,7 +75,7 @@
 	font-size: 2.25rem;
 	font-weight: 400;
 	line-height: 1.2;
-	color: var(--wp--preset--color--primary, #f192b6);
+	color: var(--wp--preset--color--contrast, #4a3c31);
 }
 
 .dt-custom-project-description {
@@ -93,15 +94,16 @@
 	padding: 0.65rem 1.5rem;
 	border-radius: 9999px;
 	background-color: var(--wp--preset--color--primary, #f192b6);
-	color: var(--wp--preset--color--base, #e2fff7) !important;
+	color: var(--wp--preset--color--contrast, #4a3c31) !important;
 	font-weight: 600;
 	font-size: 1rem;
 	text-decoration: none;
-	transition: background-color 0.2s ease, transform 0.2s ease;
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .dt-custom-project-cta:hover {
-	background-color: var(--wp--preset--color--secondary, #3da193);
+	background-color: var(--wp--preset--color--contrast, #4a3c31);
+	color: var(--wp--preset--color--base, #e2fff7) !important;
 	transform: translateY(-2px);
 }
 
