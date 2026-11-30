@@ -44,7 +44,8 @@ function darlingteatime_release_marker() {
 	$ver   = $theme->get( 'Version' );
 	$mtime = max(
 		(int) @filemtime( get_stylesheet_directory() . '/style.css' ),
-		(int) @filemtime( get_stylesheet_directory() . '/patterns/footer.php' )
+		(int) @filemtime( get_stylesheet_directory() . '/parts/header.html' ),
+		(int) @filemtime( get_stylesheet_directory() . '/parts/footer.html' )
 	);
 	echo "\n<!-- darlingteatime-theme v" . esc_html( $ver ) . ' | ' . esc_html( gmdate( 'Y-m-d H:i:s', $mtime ) ) . " UTC -->\n";
 }
@@ -52,7 +53,7 @@ add_action( 'wp_footer', 'darlingteatime_release_marker', 99 );
 
 /**
  * Prevent WooCommerce Block Hooks from auto-inserting a duplicate Customer Account
- * block after core/navigation, since patterns/header.php already includes it.
+ * block after core/navigation, since parts/header.html already includes it.
  */
 function darlingteatime_disable_hooked_customer_account( $hooked_block_types, $relative_position, $anchor_block_type, $context ) {
 	if ( 'core/navigation' === $anchor_block_type && 'after' === $relative_position ) {
