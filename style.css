@@ -267,12 +267,63 @@ Text Domain: darlingteatime-theme
 	color: var(--wp--preset--color--secondary, #3da193);
 }
 
-.dt-header-nav-row .wp-block-navigation__submenu-container {
+.dt-header-nav-row .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__submenu-container {
 	background-color: var(--wp--preset--color--base, #e2fff7) !important;
 	border: 1px solid var(--scallop-color, #f7b9ce) !important;
 	border-radius: 8px;
 	padding: 0.4rem 0;
 	box-shadow: 0 6px 18px rgba(74, 60, 49, 0.08);
+}
+
+/* Mobile hamburger overlay menu */
+.dt-header-nav-row .wp-block-navigation__responsive-container.is-menu-open {
+	padding: 2rem 1.5rem !important;
+}
+
+.dt-header-nav-row .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	align-items: flex-start !important;
+	padding-top: 2.5rem !important;
+}
+
+.dt-header-nav-row .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	width: 100%;
+	align-items: flex-start !important;
+	gap: 0.85rem !important;
+}
+
+.dt-header-nav-row .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item {
+	width: 100%;
+	align-items: flex-start !important;
+}
+
+.dt-header-nav-row .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	font-size: 1.15rem;
+	font-weight: 600;
+	padding: 0.2rem 0;
+}
+
+.dt-header-nav-row .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container {
+	border: none !important;
+	border-left: 2px solid var(--scallop-color, #f7b9ce) !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	padding: 0.25rem 0 0.25rem 1rem !important;
+	margin: 0.35rem 0 0.15rem 0.15rem !important;
+	gap: 0.4rem !important;
+	align-items: flex-start !important;
+}
+
+.dt-header-nav-row .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	font-size: 1rem;
+	font-weight: 400;
+	padding: 0.15rem 0;
+}
+
+.dt-header-nav-row .wp-block-navigation__responsive-container-open,
+.dt-header-nav-row .wp-block-navigation__responsive-container-close {
+	color: var(--wp--preset--color--contrast, #4a3c31);
+	padding: 0.35rem;
 }
 
 /* Responsive header stacking on mobile */
