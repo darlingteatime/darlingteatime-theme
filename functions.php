@@ -49,3 +49,15 @@ function darlingteatime_release_marker() {
 	echo "\n<!-- darlingteatime-theme v" . esc_html( $ver ) . ' | ' . esc_html( gmdate( 'Y-m-d H:i:s', $mtime ) ) . " UTC -->\n";
 }
 add_action( 'wp_footer', 'darlingteatime_release_marker', 99 );
+
+/**
+ * Prevent WooCommerce Block Hooks from auto-inserting a duplicate Customer Account
+ * block after core/navigation, since patterns/header.php already includes it.
+ */
+function darlingteatime_disable_hooked_customer_account( $hooked_block_types, $relative_position, $anchor_block_type, $context ) {
+	if ( 'core/navigation' === $anchor_block_type && 'after' === $relative_position ) {
+		$hooked_block_types = array_values( array_diff( $hooked_block_types, array( 'woocommerce/customer-account' ) ) );
+	}
+	return $hooked_block_types;
+}
+add_filter( 'hooked_block_types', 'darlingteatime_disable_hooked_customer_account', 20, 4 );
