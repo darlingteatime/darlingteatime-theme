@@ -24,7 +24,7 @@ store('darlingteatime/top-products-carousel', {
             }
 
             // Set up time-based autoscroll (consistent across 60Hz/120Hz+ displays)
-            const pixelsPerSecond = 15;
+            const pixelsPerSecond = 25;
             let exactScroll = track.scrollLeft;
             let lastTime = null;
 
