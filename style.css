@@ -38,10 +38,67 @@ Text Domain: darlingteatime-theme
     background-color: transparent !important;
 }
 
-/* Shrink scalloped frame width to fit its content on the front page and keep it centered */
-.home .scalloped-section-wrapper {
+/* Shrink scalloped frame width to fit its content on the front page unless alignwide */
+.home .scalloped-section-wrapper:not(.alignwide) {
 	width: fit-content;
 	margin: 0 auto;
+}
+
+.home .scalloped-section-wrapper.alignwide {
+	width: 100%;
+	max-width: 980px;
+	margin: 0 auto;
+}
+
+.dt-front-blog-wrapper .wp-block-post-template {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.dt-front-blog-columns {
+	gap: 2rem;
+	padding: 0.5rem;
+	margin: 0 !important;
+}
+
+.dt-front-blog-columns > .wp-block-column:first-child:not(:has(img)) {
+	display: none;
+}
+
+.dt-front-blog-columns > .wp-block-column:first-child:not(:has(img)) + .wp-block-column {
+	flex-basis: 100% !important;
+}
+
+.dt-front-blog-wrapper .is-vertical {
+	align-items: flex-start !important;
+}
+
+.dt-front-blog-wrapper .wp-block-post-featured-image {
+	margin: 0 !important;
+}
+
+.dt-front-blog-wrapper .wp-block-post-featured-image img {
+	margin: 0 !important;
+	border-radius: 8px;
+}
+
+.dt-front-blog-wrapper .wp-block-post-date,
+.dt-front-blog-wrapper .wp-block-post-title,
+.dt-front-blog-wrapper .wp-block-post-excerpt,
+.dt-front-blog-wrapper .wp-block-post-excerpt__excerpt {
+	margin: 0;
+	text-align: left;
+}
+
+.dt-front-blog-wrapper .wp-block-post-title {
+	font-size: 1.75rem;
+	line-height: 1.25;
+}
+
+.dt-front-blog-wrapper .wp-block-read-more {
+	color: var(--wp--preset--color--contrast, #4a3c31) !important;
+	font-weight: 600;
 }
 
 /* The single product page gallery needs less padding, just the thickness of the scallop */

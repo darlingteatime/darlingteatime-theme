@@ -18,24 +18,34 @@ store('darlingteatime/top-products-carousel', {
                 track.appendChild(clone);
             });
 
-            // Set up autoscroll
-            const scrollStep = 1; // Pixels per frame
+            // Respect user's reduced-motion preference
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
 
-            const autoScroll = () => {
+            // Set up time-based autoscroll (consistent across 60Hz/120Hz+ displays)
+            const pixelsPerSecond = 25;
+            let exactScroll = track.scrollLeft;
+            let lastTime = null;
+
+            const autoScroll = (now) => {
+                if (lastTime === null) {
+                    lastTime = now;
+                }
+                const dt = Math.min((now - lastTime) / 1000, 0.1);
+                lastTime = now;
+
                 if (context.isAutoscrolling) {
-                    track.scrollLeft += scrollStep;
-
-                    // The track's scrollWidth is now twice the size of the original content
-                    // If we have scrolled exactly the width of the original content,
-                    // we snap back to the beginning to loop seamlessly.
-                    // Because we doubled the content, the middle is exactly scrollWidth / 2.
-                    // If gap is used, it might be slightly different, so it's safer to measure
-                    // the original items' total width.
-                    // A simple approximation for a flex container with duplicated content:
-                    if (track.scrollLeft >= track.scrollWidth / 2) {
-                        // Snap back by exactly half the scrollWidth
-                        track.scrollLeft -= track.scrollWidth / 2;
+                    exactScroll += pixelsPerSecond * dt;
+                    const firstClone = track.children[items.length];
+                    const loopWidth = firstClone ? firstClone.offsetLeft : track.scrollWidth / 2;
+                    if (loopWidth > 0 && exactScroll >= loopWidth) {
+                        exactScroll -= loopWidth;
                     }
+                    track.scrollLeft = exactScroll;
+                } else {
+                    // Keep accumulator synced if the user manually scrolls while paused
+                    exactScroll = track.scrollLeft;
                 }
 
                 requestAnimationFrame(autoScroll);
