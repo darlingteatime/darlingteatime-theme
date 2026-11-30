@@ -71,3 +71,24 @@ npm run env:clean
   code .
   ```
   This will open VS Code on Windows but run its background server inside WSL, giving you native file access and smooth editing.
+- **Docker Compose v5 Workaround:** `wp-env` stores its generated Compose files in `~/wp-env/<project-hash>/` (for this repo: `~/wp-env/26470388b34edbe84d57a8098048e588/`). With Docker Compose v5.x, `npm run env:start` may start only the `mysql` container and skip `wordpress` and `cli`. If `http://localhost:8888` does not respond or `npm run env:cli` reports `service "cli" is not running`, start the remaining containers directly:
+  ```bash
+  docker compose -f ~/wp-env/26470388b34edbe84d57a8098048e588/docker-compose.yml up -d wordpress cli
+  ```
+
+---
+
+## 🔄 Keeping Local in Sync with `https://darlingteatime.com/` (Avoiding Drift)
+
+1. **Keep Theme Changes in Files, Not the Site Editor DB:**
+   Because `darlingteatime-theme` is a block theme (child of `twentytwentyfive`), edits made in **Appearance → Editor** (Site Editor) are saved to the WordPress database (`wp_template`, `wp_template_part`, `wp_navigation`, `wp_global_styles`) and override theme files on disk. Always commit layout, pattern, and style changes in `templates/`, `patterns/`, `theme.json`, `style.css`, and `blocks/` rather than leaving unexported Site Editor customizations on production.
+2. **Match WordPress & WooCommerce Versions:**
+   - **Production stack:** WordPress `7.1.5`, WooCommerce `11.3.1`, plus production-only plugins `breeze` (Cloudways cache) and `woocommerce-square` (Square payments/POS).
+   - `.wp-env.json` uses `"core": null` and `woocommerce.zip`. If your cached local WooCommerce falls behind production, refresh it (e.g. `npx wp-env start --update` or `npm run env:cli -- wp wc update` after updating the plugin directory) and recreate the containers so the updated plugin mount is picked up.
+3. **Align Site Identity & Expected Content Differences:**
+   - Set the local site title and tagline to match production after a clean reset:
+     ```bash
+     npm run env:cli -- wp option update blogname "Darling Teatime"
+     npm run env:cli -- wp option update blogdescription "Making the world more kawaii and colorful one piece at a time!"
+     ```
+   - `npm run env:seed` populates 25 WooCommerce sample products with a placeholder image (`bin/placeholder.png`), whereas production has live catalog items, hierarchical Shop category navigation (`Jewelry`, `Clothing`, etc.), and live pages/posts (`About`, `FAQ`, `Shipping Options`, `Shop Launch!`).
