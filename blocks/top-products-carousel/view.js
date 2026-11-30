@@ -23,9 +23,9 @@ store('darlingteatime/top-products-carousel', {
                 return;
             }
 
-            // Set up time-based autoscroll (consistent across 60Hz/120Hz+ displays)
+            // Set up GPU-composited, sub-pixel time-based autoscroll
             const pixelsPerSecond = 25;
-            let exactScroll = track.scrollLeft;
+            let exactOffset = 0;
             let lastTime = null;
 
             const autoScroll = (now) => {
@@ -36,16 +36,13 @@ store('darlingteatime/top-products-carousel', {
                 lastTime = now;
 
                 if (context.isAutoscrolling) {
-                    exactScroll += pixelsPerSecond * dt;
+                    exactOffset += pixelsPerSecond * dt;
                     const firstClone = track.children[items.length];
                     const loopWidth = firstClone ? firstClone.offsetLeft : track.scrollWidth / 2;
-                    if (loopWidth > 0 && exactScroll >= loopWidth) {
-                        exactScroll -= loopWidth;
+                    if (loopWidth > 0 && exactOffset >= loopWidth) {
+                        exactOffset -= loopWidth;
                     }
-                    track.scrollLeft = exactScroll;
-                } else {
-                    // Keep accumulator synced if the user manually scrolls while paused
-                    exactScroll = track.scrollLeft;
+                    track.style.transform = `translate3d(${-exactOffset}px, 0, 0)`;
                 }
 
                 requestAnimationFrame(autoScroll);

@@ -7,16 +7,9 @@
 .top-products-carousel-track {
 	display: flex;
 	gap: 20px;
-	overflow-x: auto;
-	scroll-behavior: auto; /* Required for JS autoscroll to be smooth */
-	scrollbar-width: none; /* Firefox */
-	-ms-overflow-style: none; /* IE/Edge */
-	/* Optional: add some padding to prevent images from clipping box shadows */
-	padding-block: 10px;
-}
-
-.top-products-carousel-track::-webkit-scrollbar {
-	display: none; /* Chrome/Safari */
+	width: max-content;
+	padding-block: 6px;
+	will-change: transform;
 }
 
 .top-products-carousel-item {
@@ -25,12 +18,14 @@
 	width: 250px;
 }
 
+.scalloped-section-wrapper .top-products-carousel-item img,
 .top-products-carousel-item img {
 	width: 100%;
 	height: auto;
 	object-fit: cover;
-	border-radius: 8px; /* Optional, adding some polish */
+	border-radius: 8px;
 	display: block;
+	margin: 0 !important;
 	transition: transform 0.3s ease;
 }
 
