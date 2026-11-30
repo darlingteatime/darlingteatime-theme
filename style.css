@@ -62,6 +62,18 @@ Text Domain: darlingteatime-theme
 	margin: 0 !important;
 }
 
+.dt-front-blog-columns > .wp-block-column:first-child:not(:has(img)) {
+	display: none;
+}
+
+.dt-front-blog-columns > .wp-block-column:first-child:not(:has(img)) + .wp-block-column {
+	flex-basis: 100% !important;
+}
+
+.dt-front-blog-wrapper .is-vertical {
+	align-items: flex-start !important;
+}
+
 .dt-front-blog-wrapper .wp-block-post-featured-image {
 	margin: 0 !important;
 }
@@ -77,6 +89,11 @@ Text Domain: darlingteatime-theme
 .dt-front-blog-wrapper .wp-block-post-excerpt__excerpt {
 	margin: 0;
 	text-align: left;
+}
+
+.dt-front-blog-wrapper .wp-block-post-title {
+	font-size: 1.75rem;
+	line-height: 1.25;
 }
 
 .dt-front-blog-wrapper .wp-block-read-more {
