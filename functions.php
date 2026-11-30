@@ -1,10 +1,13 @@
 <?php
 function darlingteatime_enqueue_styles() {
 	wp_enqueue_style( 'parent-style', get_template_directory_uri() . '/style.css' );
+	$style_path = get_stylesheet_directory() . '/style.css';
+	$style_ver  = file_exists( $style_path ) ? (string) filemtime( $style_path ) : wp_get_theme()->get( 'Version' );
 	wp_enqueue_style(
 		'child-style',
 		get_stylesheet_directory_uri() . '/style.css',
-		array( 'parent-style' )
+		array( 'parent-style' ),
+		$style_ver
 	);
 
 	// Enqueue Google Fonts
