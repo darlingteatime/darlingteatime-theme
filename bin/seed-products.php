@@ -257,4 +257,99 @@ if ( function_exists( 'wc_update_product_lookup_tables' ) ) {
     wc_update_product_lookup_tables();
 }
 
+// 3. Ensure navigation pages exist and are published (matches header/footer links)
+$nav_pages = array(
+    array(
+        'slug'    => 'faq',
+        'title'   => 'FAQs',
+        'content' => '<!-- wp:paragraph --><p>Frequently asked questions for local development.</p><!-- /wp:paragraph -->',
+    ),
+    array(
+        'slug'    => 'about',
+        'title'   => 'About',
+        'content' => '<!-- wp:paragraph --><p>About Darling Teatime.</p><!-- /wp:paragraph -->',
+    ),
+    array(
+        'slug'    => 'privacy-policy',
+        'title'   => 'Privacy Policy',
+        'content' => '<!-- wp:paragraph --><p>Privacy policy placeholder for local development.</p><!-- /wp:paragraph -->',
+    ),
+);
+
+foreach ( $nav_pages as $page_spec ) {
+    $existing = get_page_by_path( $page_spec['slug'], OBJECT, 'page' );
+    if ( $existing ) {
+        if ( 'publish' !== $existing->post_status ) {
+            wp_update_post( array(
+                'ID'          => $existing->ID,
+                'post_status' => 'publish',
+            ) );
+            echo "Published existing page: {$page_spec['title']} (/{$page_spec['slug']}/)\n";
+        }
+    } else {
+        $page_id = wp_insert_post( array(
+            'post_type'    => 'page',
+            'post_title'   => $page_spec['title'],
+            'post_name'    => $page_spec['slug'],
+            'post_content' => $page_spec['content'],
+            'post_status'  => 'publish',
+        ) );
+        if ( ! is_wp_error( $page_id ) && $page_id ) {
+            echo "Created page: {$page_spec['title']} (/{$page_spec['slug']}/)\n";
+        }
+    }
+}
+
+// 4. Ensure hierarchical Shop product categories exist (matches header navigation)
+$nav_categories = array(
+    'jewelry'  => array(
+        'name'     => 'Jewelry',
+        'children' => array(
+            'ring'     => 'Rings',
+            'earrings' => 'Earrings',
+            'necklace' => 'Necklaces',
+            'bracelet' => 'Bracelets',
+        ),
+    ),
+    'clothing' => array(
+        'name'     => 'Clothing',
+        'children' => array(
+            'dresses'  => 'Dresses',
+            'bloomers' => 'Bloomers',
+            'skirt'    => 'Skirts',
+            'tops'     => 'Tops',
+            'aprons'   => 'Aprons',
+        ),
+    ),
+);
+
+foreach ( $nav_categories as $parent_slug => $parent_spec ) {
+    $parent_term = get_term_by( 'slug', $parent_slug, 'product_cat' );
+    if ( ! $parent_term ) {
+        $inserted = wp_insert_term( $parent_spec['name'], 'product_cat', array( 'slug' => $parent_slug ) );
+        if ( is_wp_error( $inserted ) ) {
+            echo "Warning: Failed to create category {$parent_spec['name']}: " . $inserted->get_error_message() . "\n";
+            continue;
+        }
+        $parent_id = (int) $inserted['term_id'];
+        echo "Created category: {$parent_spec['name']} ({$parent_slug})\n";
+    } else {
+        $parent_id = (int) $parent_term->term_id;
+    }
+
+    foreach ( $parent_spec['children'] as $child_slug => $child_name ) {
+        if ( ! get_term_by( 'slug', $child_slug, 'product_cat' ) ) {
+            $inserted = wp_insert_term( $child_name, 'product_cat', array(
+                'slug'   => $child_slug,
+                'parent' => $parent_id,
+            ) );
+            if ( is_wp_error( $inserted ) ) {
+                echo "Warning: Failed to create category {$child_name}: " . $inserted->get_error_message() . "\n";
+            } else {
+                echo "Created subcategory: {$child_name} ({$parent_slug}/{$child_slug})\n";
+            }
+        }
+    }
+}
+
 echo "Successfully completed seeding! Total products imported: $imported\n";
