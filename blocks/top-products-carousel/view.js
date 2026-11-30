@@ -18,8 +18,13 @@ store('darlingteatime/top-products-carousel', {
                 track.appendChild(clone);
             });
 
+            // Respect user's reduced-motion preference
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
             // Set up time-based autoscroll (consistent across 60Hz/120Hz+ displays)
-            const pixelsPerSecond = 25;
+            const pixelsPerSecond = 15;
             let exactScroll = track.scrollLeft;
             let lastTime = null;
 
@@ -32,7 +37,8 @@ store('darlingteatime/top-products-carousel', {
 
                 if (context.isAutoscrolling) {
                     exactScroll += pixelsPerSecond * dt;
-                    const loopWidth = track.scrollWidth / 2;
+                    const firstClone = track.children[items.length];
+                    const loopWidth = firstClone ? firstClone.offsetLeft : track.scrollWidth / 2;
                     if (loopWidth > 0 && exactScroll >= loopWidth) {
                         exactScroll -= loopWidth;
                     }
