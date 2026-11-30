@@ -57,38 +57,45 @@ if ( empty( $image_ids ) ) {
 	return;
 }
 
+$display_images = array_slice( $image_ids, 0, 4 );
+$image_count    = count( $display_images );
+
 $wrapper_attributes = get_block_wrapper_attributes(
 	array(
-		'class' => 'wp-block-darlingteatime-custom-project-carousel',
+		'class' => 'wp-block-darlingteatime-custom-project-carousel dt-custom-project-showcase',
 	)
 );
 
-// We define the Interactivity API context.
-// 'isAutoscrolling' controls whether the autoscroll behavior is active.
-$context = array(
-	'isAutoscrolling' => true,
-);
-
-$product_url = $product->get_permalink();
+$product_url  = $product->get_permalink();
 $product_name = $product->get_name();
 
 ?>
-<div
-	<?php echo $wrapper_attributes; ?>
-	data-wp-interactive="darlingteatime/custom-project-carousel"
-	<?php echo wp_interactivity_data_wp_context( $context ); ?>
-	data-wp-on--mouseenter="actions.pauseAutoscroll"
-	data-wp-on--mouseleave="actions.resumeAutoscroll"
-	data-wp-on--touchstart="actions.pauseAutoscroll"
-	data-wp-on--touchend="actions.resumeAutoscroll"
->
-	<div class="custom-project-carousel-track" data-wp-init="actions.init">
-		<?php foreach ( $image_ids as $image_id ) : ?>
-			<div class="custom-project-carousel-item">
-				<a href="<?php echo esc_url( $product_url ); ?>" title="<?php echo esc_attr( $product_name ); ?>">
-					<?php echo wp_get_attachment_image( $image_id, 'woocommerce_thumbnail' ); ?>
-				</a>
-			</div>
+<div <?php echo $wrapper_attributes; ?>>
+	<div class="dt-custom-project-grid dt-cp-count-<?php echo esc_attr( $image_count ); ?>">
+		<?php foreach ( $display_images as $image_id ) : ?>
+			<a class="dt-custom-project-thumb" href="<?php echo esc_url( $product_url ); ?>" title="<?php echo esc_attr( $product_name ); ?>">
+				<?php echo wp_get_attachment_image( $image_id, 'woocommerce_thumbnail' ); ?>
+			</a>
 		<?php endforeach; ?>
+	</div>
+
+	<div class="dt-custom-project-content">
+		<div class="dt-custom-project-mediums" aria-label="<?php esc_attr_e( 'Available mediums', 'darlingteatime' ); ?>">
+			<span class="dt-medium-pill"><?php esc_html_e( '3D Printing', 'darlingteatime' ); ?></span>
+			<span class="dt-medium-pill"><?php esc_html_e( 'Crochet', 'darlingteatime' ); ?></span>
+			<span class="dt-medium-pill"><?php esc_html_e( 'Sewing', 'darlingteatime' ); ?></span>
+		</div>
+
+		<h2 class="dt-custom-project-heading"><?php echo esc_html( $product_name ); ?></h2>
+
+		<p class="dt-custom-project-description">
+			<?php esc_html_e( 'Custom project can be anything you want made in the mediums I use (3D printing, crochet & sewing).', 'darlingteatime' ); ?>
+		</p>
+
+		<div class="dt-custom-project-actions">
+			<a class="dt-custom-project-cta" href="<?php echo esc_url( $product_url ); ?>">
+				<?php esc_html_e( 'Request a Custom Project', 'darlingteatime' ); ?>
+			</a>
+		</div>
 	</div>
 </div>

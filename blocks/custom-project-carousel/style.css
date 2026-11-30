@@ -1,38 +1,122 @@
-.wp-block-darlingteatime-custom-project-carousel {
-	position: relative;
+.dt-custom-project-showcase {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: 2rem;
+	align-items: center;
 	width: 100%;
+	padding: 0.5rem;
+	box-sizing: border-box;
+}
+
+.dt-custom-project-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.85rem;
+}
+
+.dt-custom-project-grid.dt-cp-count-1 {
+	grid-template-columns: 1fr;
+}
+
+.dt-custom-project-grid.dt-cp-count-3 .dt-custom-project-thumb:first-child {
+	grid-column: span 2;
+	aspect-ratio: 16 / 10;
+}
+
+.dt-custom-project-thumb {
+	display: block;
 	overflow: hidden;
+	border-radius: 8px;
+	aspect-ratio: 1 / 1;
+	background-color: rgba(255, 255, 255, 0.45);
 }
 
-.custom-project-carousel-track {
-	display: flex;
-	gap: 20px;
-	overflow-x: auto;
-	scroll-behavior: auto; /* Required for JS autoscroll to be smooth */
-	scrollbar-width: none; /* Firefox */
-	-ms-overflow-style: none; /* IE/Edge */
-	/* Optional: add some padding to prevent images from clipping box shadows */
-	padding-block: 10px;
-}
-
-.custom-project-carousel-track::-webkit-scrollbar {
-	display: none; /* Chrome/Safari */
-}
-
-.custom-project-carousel-item {
-	flex: 0 0 auto;
-	/* Base width so they show up nicely on mobile, larger on desktop */
-	width: 250px;
-}
-
-.custom-project-carousel-item img {
+.dt-custom-project-thumb img {
 	width: 100%;
-	height: auto;
+	height: 100% !important;
 	object-fit: cover;
 	display: block;
+	margin: 0 !important;
+	border-radius: 8px;
 	transition: transform 0.3s ease;
 }
 
-.custom-project-carousel-item a:hover img {
-	transform: scale(1.02);
+.dt-custom-project-thumb:hover img {
+	transform: scale(1.04);
+}
+
+.dt-custom-project-content {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	text-align: left;
+}
+
+.dt-custom-project-mediums {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.dt-medium-pill {
+	display: inline-block;
+	font-size: 0.85rem;
+	padding: 0.25rem 0.75rem;
+	border-radius: 999px;
+	border: 1px solid var(--scallop-color, #f7b9ce);
+	background-color: rgba(255, 255, 255, 0.55);
+	color: var(--wp--preset--color--contrast, #4a3c31);
+}
+
+.dt-custom-project-heading {
+	margin: 0 !important;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 2.25rem;
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--wp--preset--color--primary, #f192b6);
+}
+
+.dt-custom-project-description {
+	margin: 0;
+	font-size: 1.05rem;
+	line-height: 1.65;
+	color: var(--wp--preset--color--contrast, #4a3c31);
+}
+
+.dt-custom-project-actions {
+	margin-top: 0.25rem;
+}
+
+.dt-custom-project-cta {
+	display: inline-block;
+	padding: 0.65rem 1.5rem;
+	border-radius: 9999px;
+	background-color: var(--wp--preset--color--primary, #f192b6);
+	color: var(--wp--preset--color--base, #e2fff7) !important;
+	font-weight: 600;
+	font-size: 1rem;
+	text-decoration: none;
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dt-custom-project-cta:hover {
+	background-color: var(--wp--preset--color--secondary, #3da193);
+	transform: translateY(-2px);
+}
+
+@media (max-width: 781px) {
+	.dt-custom-project-showcase {
+		grid-template-columns: 1fr;
+		gap: 1.5rem;
+	}
+
+	.dt-custom-project-content {
+		text-align: center;
+		align-items: center;
+	}
+
+	.dt-custom-project-mediums {
+		justify-content: center;
+	}
 }

@@ -7,13 +7,11 @@
   "icon": "images-alt2",
   "description": "A carousel of images from the Custom Project product gallery.",
   "supports": {
-    "html": false,
-    "interactivity": true
+    "html": false
   },
   "attributes": {
   },
   "render": "file:./render.php",
-  "viewScriptModule": "file:./view.js",
   "editorScript": "file:./index.js",
   "style": "file:./style.css"
 }

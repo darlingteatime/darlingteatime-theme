@@ -38,10 +38,25 @@ Text Domain: darlingteatime-theme
     background-color: transparent !important;
 }
 
-/* Shrink scalloped frame width to fit its content on the front page and keep it centered */
-.home .scalloped-section-wrapper {
+/* Shrink scalloped frame width to fit its content on the front page unless alignwide */
+.home .scalloped-section-wrapper:not(.alignwide) {
 	width: fit-content;
 	margin: 0 auto;
+}
+
+.home .scalloped-section-wrapper.alignwide {
+	width: 100%;
+	margin: 0 auto;
+}
+
+.dt-front-blog-columns {
+	gap: 2rem;
+	padding: 0.5rem;
+}
+
+.dt-front-blog-wrapper .wp-block-post-featured-image img {
+	margin: 0 !important;
+	border-radius: 8px;
 }
 
 /* The single product page gallery needs less padding, just the thickness of the scallop */
