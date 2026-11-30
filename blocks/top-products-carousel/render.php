@@ -60,8 +60,12 @@ $context = array(
 	<div class="top-products-carousel-track" data-wp-init="actions.init">
 		<?php foreach ( $products as $product ) : ?>
 			<div class="top-products-carousel-item">
-				<a href="<?php echo esc_url( $product->get_permalink() ); ?>" title="<?php echo esc_attr( $product->get_name() ); ?>">
+				<a href="<?php echo esc_url( $product->get_permalink() ); ?>" title="<?php echo esc_attr( $product->get_name() ); ?>" aria-label="<?php echo esc_attr( $product->get_name() ); ?>">
 					<?php echo $product->get_image( 'woocommerce_thumbnail' ); // outputs the image tag ?>
+					<span class="top-products-carousel-title"><?php echo esc_html( $product->get_name() ); ?></span>
+					<?php if ( $product->get_price_html() ) : ?>
+						<span class="top-products-carousel-price"><?php echo wp_kses_post( $product->get_price_html() ); ?></span>
+					<?php endif; ?>
 				</a>
 			</div>
 		<?php endforeach; ?>
